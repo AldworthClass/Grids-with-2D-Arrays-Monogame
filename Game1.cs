@@ -40,6 +40,8 @@ namespace Grids_with_2D_Arrays_Monogame
         TileState[,] tileItems;
         float dandeLionPercentage;
 
+        float time, dandeLionSpawnTime;
+
         public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);
@@ -56,6 +58,7 @@ namespace Grids_with_2D_Arrays_Monogame
             _graphics.PreferredBackBufferHeight = window.Height;
             _graphics.ApplyChanges();
 
+            dandeLionSpawnTime = 2f;
             dandeLionPercentage = 0.01f;    // 1% chance of grass tile having a dandelion
             tileSize = 5;                   // Tiles are 5 x 5 pixels
 
@@ -95,6 +98,16 @@ namespace Grids_with_2D_Arrays_Monogame
             keyboardState = Keyboard.GetState();
             if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed || Keyboard.GetState().IsKeyDown(Keys.Escape))
                 Exit();
+
+            time += (float)gameTime.ElapsedGameTime.TotalSeconds;
+            if (time > dandeLionSpawnTime)
+            {
+                int row = generator.Next(tileItems.GetLength(0));
+                int column = generator.Next(tileItems.GetLength(1));
+                tileItems[row, column] = TileState.Dandelion;
+                time = 0;
+                
+            }
 
             // Handles mower movement
             mowerSpeed = Vector2.Zero;
