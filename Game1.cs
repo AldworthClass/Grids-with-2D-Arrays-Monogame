@@ -64,8 +64,8 @@ namespace Grids_with_2D_Arrays_Monogame
 
             // Creates map
             tileItems = new TileState[100, 120];
-            for (int row = 0; row <  100; row++)
-                for (int column = 0; column < 120; column++)
+            for (int row = 0; row <  tileItems.GetLength(0); row++)
+                for (int column = 0; column < tileItems.GetLength(1); column++)
                 {
                     // Determines whethere tile will be a dandelion
                     if (generator.NextDouble() < dandeLionPercentage)
